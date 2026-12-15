@@ -1,5 +1,7 @@
 # Brioi Multimodal AI API Agent Skill
 
+[![skills.sh](https://www.skills.sh/b/ShakeChanDev/brioi-agent-skill)](https://www.skills.sh/shakechandev/brioi-agent-skill/brioi-multimodal-api)
+
 Open-source Agent Skill (`SKILL.md`) for Claude Code, Cursor, Codex, and MCP-compatible coding agents to query live [Brioi](https://brioi.com/en/) multimodal AI API pricing, estimate token/video/image budgets, and wire up OpenAI, Anthropic (`/v1/messages` with prompt caching), Gemini, and unified `/v1/videos` endpoints accurately.
 
 ## Installation
