@@ -1,12 +1,12 @@
 ---
 name: brioi-multimodal-api
-description: Check live Brioi multimodal AI API pricing (LLMs, Seedance/Kling/Wan/Sora video, Nano Banana/GPT Image/Midjourney image), estimate token/video/image workload budgets, and configure OpenAI, Anthropic, Gemini, and unified /v1/videos SDK calls.
+description: Check live Brioi multimodal AI API pricing (LLMs, Muse Video 2.0/Kling 4.5/Seedance/PixVerse/Wan/Sora video, Muse Image 2.0/Nano Banana/GPT Image/Midjourney image), estimate token/video/image workload budgets, and configure OpenAI, Anthropic, Gemini, and unified /v1/videos SDK calls.
 ---
 
 # Brioi Multimodal AI API Skill
 
 Use this skill when a developer or coding agent needs to:
-1. Look up live USD/CNY pricing across flagship LLMs (`claude-opus-5-5`, `claude-sonnet-5-5`, `gpt-6.2-sol`, `gemini-4-neon`, `deepseek-v4-pro`), commercial video APIs (`seedance-2-5`, `kling-4.0`, `wan3.0-video`, `sora`, `magi-2`), image APIs (`nano-banana-3`, `nano-banana-pro`, `gpt-image-2.6-flare`, `seedream-5.5`, `mj_imagine`), and audio/multimodal models (`seed-audio-1.5`);
+1. Look up live USD/CNY pricing across flagship LLMs (`claude-opus-5-5`, `claude-sonnet-5-5`, `gpt-6.3-astra`, `gpt-6.2-sol`, `gemini-4-neon`, `deepseek-v4.1-flash-1214`), commercial video APIs (`muse-video-2.0`, `kling-4.5-preview`, `pixverse-v7`, `seedance-2-5`, `kling-4.0`, `wan3.0-video`, `sora`, `magi-2`), image APIs (`muse-image-2.0`, `nano-banana-3`, `nano-banana-pro`, `gpt-image-2.6-flare`, `seedream-5.5`, `mj_imagine`), and audio/multimodal models (`seed-audio-1.5`);
 2. Estimate workload costs deterministically before running batch jobs;
 3. Configure OpenAI SDK, Anthropic native `/v1/messages` (preserving Claude Code prompt caching), Gemini native endpoints, or Brioi's unified async video endpoint (`POST /v1/videos`).
 
@@ -49,9 +49,9 @@ export ANTHROPIC_AUTH_TOKEN="<your-brioi-api-key>"
 
 Verify prompt caching by sending two identical long-context requests and confirming `usage.cache_read_input_tokens > 0` on the second response.
 
-### Unified Async Video Generation (`Seedance 2.5`, `Kling 4.0`, `Wan 3.0`, `Sora`, `MAGI-2`)
+### Unified Async Video Generation (`Muse Video 2.0`, `Kling 4.5 Preview`, `PixVerse V7`, `Seedance 2.5`, `Kling 4.0`, `Wan 3.0`, `Sora`, `MAGI-2`)
 
-Submit a text-to-video job (`Seedance 2.5` uses `resolution` + `aspect_ratio`, **not** `size`; omitting `aspect_ratio` defaults to `9:16`):
+Submit a text-to-video or multimodal job over `POST https://vip.brioi.com/v1/videos` (e.g., `muse-video-2.0` supports `4–30s`, native `21:9`, and up to 20 images + 5 videos + 5 audio refs in `ref[]` with output-only billing; `seedance-2-5` uses `resolution` + `aspect_ratio`, **not** `size`):
 
 ```bash
 curl -sS -X POST "https://vip.brioi.com/v1/videos" \
@@ -75,9 +75,9 @@ curl -sS "https://vip.brioi.com/v1/videos/<task_id>" \
   -H "Authorization: Bearer $BRIOI_API_KEY"
 ```
 
-### Async Image Generation
+### Async & Sync Image Generation
 
-Long-running image generation endpoints are available at `https://vip.brioi.com/v1/images/async/generations` alongside OpenAI-compatible and Gemini native image interfaces.
+Long-running image jobs run at `https://vip.brioi.com/v1/images/async/generations` alongside OpenAI-compatible sync endpoints (`/v1/images/generations` & `/v1/images/edits` — both supported by `muse-image-2.0` native 2K with up to 10 free reference images) and Gemini native `/v1beta` image interfaces (`nano-banana-3` 1K–8K).
 
 ## 3. MCP Companion Server
 
